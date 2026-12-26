@@ -52,3 +52,7 @@ After the repository changes are published, run [Verify container and Kubernetes
 ## Jenkins verification
 
 Run [Verify Jenkins lab](../../.github/workflows/jenkins-lab-verification.yml) from the Actions tab. It builds an isolated Jenkins container, loads this repository's Jenkinsfile, and checks the pipeline result. The container has access to the runner's Docker socket and is bound to loopback. The workflow removes it after the run. The bootstrap disables authentication only for this disposable verification environment.
+
+## Hosted verification
+
+See [hosted-verification.md](hosted-verification.md) for the run and its scope.

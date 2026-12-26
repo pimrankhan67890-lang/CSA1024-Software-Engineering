@@ -26,13 +26,12 @@ jobs:
             -v "$GITHUB_WORKSPACE:/source:ro" \
             -p 127.0.0.1::8080 csa10-jenkins-lab
           trap 'docker logs "$name"; docker rm -f -v "$name" >/dev/null' EXIT
-          port=$(docker port "$name" 8080/tcp | sed 's/.*://')
           for attempt in $(seq 1 180); do
-            result=$(curl -fsS "http://127.0.0.1:$port/job/lab-pipeline/lastBuild/api/json" 2>/dev/null || true)
+            result=$(docker exec "$name" sh -c 'cat /var/jenkins_home/jobs/lab-pipeline/builds/1/build.xml 2>/dev/null' || true)
             if [ -n "$result" ]; then
-              state=$(printf '%s' "$result" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("result") or "RUNNING")')
+              state=$(printf '%s' "$result" | python3 -c 'import xml.etree.ElementTree as E,sys; print(E.parse(sys.stdin).getroot().findtext("result") or "RUNNING")')
               if [ "$state" != RUNNING ]; then
-                curl -fsS "http://127.0.0.1:$port/job/lab-pipeline/lastBuild/consoleText"
+                docker exec "$name" cat /var/jenkins_home/jobs/lab-pipeline/builds/1/log
                 test "$state" = SUCCESS
                 exit
               fi
