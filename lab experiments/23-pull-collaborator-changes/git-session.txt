@@ -1,0 +1,22 @@
+Experiment 23 - local shared-remote simulation using two working copies
+Both working copies use the student identity. No teammate account was impersonated.
+> git status -sb (reader)
+## main...origin/main
+> git rev-parse --short HEAD (reader)
+e7f698d
+> git commit (contributor working copy)
+[main 16b5891] Add review checklist
+ 1 file changed, 4 insertions(+)
+> git push origin main (local shared remote)
+To <local shared remote>
+   e7f698d..16b5891  main -> main
+> git pull --ff-only origin main (reader)
+From <local shared remote>
+ * branch            main       -> FETCH_HEAD
+   e7f698d..16b5891  main       -> origin/main
+Updating e7f698d..16b5891
+Fast-forward
+ README.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+> git status -sb (reader)
+## main...origin/main

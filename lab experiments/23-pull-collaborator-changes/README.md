@@ -21,7 +21,7 @@ The collaborator commit appears locally and the working tree is clean.
 
 ## Result
 
-Procedure is prepared; it needs a collaborator’s remote change and GitHub access.
+Two local working copies shared a bare Git remote. A change was committed and pushed from one copy, then pulled into the other with a successful fast-forward. Both copies used the student identity. A teammate’s GitHub commit remains unverified. See [git-session.txt](git-session.txt).
 
 ## Viva voce questions
 
