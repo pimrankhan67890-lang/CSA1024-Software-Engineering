@@ -22,7 +22,7 @@ The frontend retrieves sample student records and four frontend replicas are Run
 
 ## Result
 
-Manifests and app sources are ready; Docker and Kubernetes are unavailable here.
+The hosted Kubernetes run deployed the three tiers, scaled the frontend to four replicas and reached the student API. See [hosted verification](hosted-verification.md).
 
 ## Viva voce questions
 
