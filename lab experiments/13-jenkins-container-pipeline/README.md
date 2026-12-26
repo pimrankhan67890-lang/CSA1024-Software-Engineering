@@ -48,3 +48,7 @@ See [local-verification.md](local-verification.md) for the executed checks and t
 ## GitHub verification
 
 After the repository changes are published, run [Verify container and Kubernetes labs](../../.github/workflows/container-lab-verification.yml) from the repository Actions tab. The workflow builds and runs the lab images and verifies the Kubernetes deployments on an ephemeral kind cluster. For Experiment 17, enable the optional publish step only after configuring Docker Hub secrets.
+
+## Jenkins verification
+
+Run [Verify Jenkins lab](../../.github/workflows/jenkins-lab-verification.yml) from the Actions tab. It builds an isolated Jenkins container, loads this repository's Jenkinsfile, and checks the pipeline result. The container has access to the runner's Docker socket and is bound to loopback. The workflow removes it after the run. The bootstrap disables authentication only for this disposable verification environment.

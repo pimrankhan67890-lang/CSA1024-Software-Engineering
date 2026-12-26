@@ -1,0 +1,43 @@
+name: Verify Jenkins lab
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  jenkins:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Build Jenkins image
+        run: docker build -t csa10-jenkins-lab -f 'lab experiments/13-jenkins-container-pipeline/Dockerfile.jenkins' 'lab experiments/13-jenkins-container-pipeline'
+      - name: Run the pipeline in isolated Jenkins
+        shell: bash
+        run: |
+          set -euo pipefail
+          name="csa10-jenkins-${GITHUB_RUN_ID}"
+          docker run -d --name "$name" --user root \
+            -e JAVA_OPTS='-Djenkins.install.runSetupWizard=false -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true' \
+            -e "LAB_COMMIT=$GITHUB_SHA" \
+            -v /var/run/docker.sock:/var/run/docker.sock \
+            -v "$GITHUB_WORKSPACE:/source:ro" \
+            -p 127.0.0.1::8080 csa10-jenkins-lab
+          trap 'docker logs "$name"; docker rm -f -v "$name" >/dev/null' EXIT
+          port=$(docker port "$name" 8080/tcp | sed 's/.*://')
+          for attempt in $(seq 1 180); do
+            result=$(curl -fsS "http://127.0.0.1:$port/job/lab-pipeline/lastBuild/api/json" 2>/dev/null || true)
+            if [ -n "$result" ]; then
+              state=$(printf '%s' "$result" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("result") or "RUNNING")')
+              if [ "$state" != RUNNING ]; then
+                curl -fsS "http://127.0.0.1:$port/job/lab-pipeline/lastBuild/consoleText"
+                test "$state" = SUCCESS
+                exit
+              fi
+            fi
+            sleep 2
+          done
+          echo 'Jenkins pipeline timed out'
+          exit 1

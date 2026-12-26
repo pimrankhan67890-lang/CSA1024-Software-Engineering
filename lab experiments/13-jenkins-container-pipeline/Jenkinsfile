@@ -1,9 +1,19 @@
 pipeline {
   agent any
+  options { skipDefaultCheckout(true) }
   stages {
     stage("Checkout") { steps { checkout scm } }
-    stage("Validate") { steps { sh "python -m py_compile app.py" } }
-    stage("Build image") { steps { sh "docker build -t csa10-demo:${BUILD_NUMBER} ." } }
+    stage("Validate") {
+      steps { dir("lab experiments/13-jenkins-container-pipeline") { sh "python3 -m py_compile app.py" } }
+    }
+    stage("Build image") {
+      steps { dir("lab experiments/13-jenkins-container-pipeline") { sh 'docker build -t csa10-jenkins-demo:$BUILD_NUMBER .' } }
+    }
+    stage("Smoke check") {
+      steps {
+        sh '''docker run --rm csa10-jenkins-demo:$BUILD_NUMBER python -c "from app import app; assert app.test_client().get('/health').status_code == 200"'''
+      }
+    }
   }
-  post { always { echo "Pipeline finished; remove test images when no longer needed." } }
+  post { always { echo "Pipeline finished." } }
 }
