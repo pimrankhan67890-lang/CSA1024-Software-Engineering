@@ -32,7 +32,7 @@ The issue keys, priorities, story points and live URLs are in [jira-sprint-evide
 
 ## Screenshot evidence
 
-The manual asks for screenshots of the sprint board at the start and end. The live board link above shows the active sprint. A start-state image has not been saved into this folder yet. The end-state image can be captured after the sprint ends on **2027-01-02 19:09 UTC**; it is not available while the sprint is still active.
+The manual asks for screenshots of the sprint board at the start and end. The live board link above shows the active sprint. The [initial sprint snapshot](evidence/sprint-start.jpg) shows the active sprint with all five items still in To Do. The end-state image can be captured after the sprint ends on **2027-01-02 19:09 UTC**; it is not available while the sprint is still active.
 
 ## Result
 
