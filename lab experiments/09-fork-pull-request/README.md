@@ -17,11 +17,13 @@ Demonstrate contribution through a fork, feature branch and pull request.
 
 ## Current state
 
-GitHub access is connected and the student's repository is available. The requested repository belongs to the same account, so it cannot serve as a fork source for a fork under that same account. No partner or other approved upstream repository was supplied, and I have not sent a pull request to an unrelated project.
+The course repository belongs to the student. I prepared the exercise locally using [First Contributions](https://github.com/firstcontributions/first-contributions), a training repository that explicitly invites beginner pull requests. Its instructions are in the upstream README.
+
+The local clone has `upstream` pointing to the training repository and `origin` pointing to the proposed student fork. Branch `add-p-imran-khan` contains commit `8ac4c2e`, which adds the student's GitHub profile to `Contributors.md`.
 
 ## Result
 
-The procedure is documented, but the hosted fork and upstream pull request remain pending a source repository from a teammate or instructor.
+The branch and commit are ready locally. The hosted fork, push and upstream pull request still require approval to publish the contribution to the training repository.
 
 ## Viva voce questions
 
