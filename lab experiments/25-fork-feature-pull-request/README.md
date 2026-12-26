@@ -10,7 +10,7 @@ Demonstrate a contribution from a fork through a feature branch and a pull reque
 
 ## Deliverables
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) describes the contribution rules. The fork, feature branch and PR must be hosted on GitHub so the upstream/base relationship can be inspected.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) records the contribution rules. The live exercise needs a source repository owned by a teammate or another approved maintainer.
 
 ## Procedure
 
@@ -19,6 +19,10 @@ Demonstrate a contribution from a fork through a feature branch and a pull reque
 3. Create `feature-update`, make a focused edit and push it to the fork.
 4. Open a pull request with the original repository's `main` as the base.
 
+## Current state
+
+GitHub access is connected. The course repository and new personal project are both owned by the student, so neither can be forked back into the same account. No teammate or instructor source repository was supplied; I have not created a pull request against an unrelated project.
+
 ## Result
 
-The procedure and contribution notes are ready. GitHub's connected tool does not expose a fork-creation operation; no same-repository branch is misreported as a fork.
+The procedure and contribution notes are ready. The fork, feature branch and upstream pull request remain pending an approved source repository.
