@@ -21,7 +21,7 @@ The API returns healthy JSON locally and through a Kubernetes Service.
 
 ## Result
 
-Code and manifests are ready; Docker, kubectl, cluster and registry credentials are unavailable.
+The Flask container and two-replica Kubernetes deployment passed hosted verification. Docker Hub publication remains pending registry credentials. See [hosted verification](hosted-verification.md).
 
 ## Viva voce questions
 
