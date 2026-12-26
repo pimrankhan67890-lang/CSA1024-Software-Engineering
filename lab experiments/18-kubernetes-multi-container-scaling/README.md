@@ -49,3 +49,7 @@ See [local-verification.md](local-verification.md) for the executed checks and t
 ## GitHub verification
 
 After the repository changes are published, run [Verify container and Kubernetes labs](../../.github/workflows/container-lab-verification.yml) from the repository Actions tab. The workflow builds and runs the lab images and verifies the Kubernetes deployments on an ephemeral kind cluster. For Experiment 17, enable the optional publish step only after configuring Docker Hub secrets.
+
+## Hosted verification
+
+See [hosted-verification.md](hosted-verification.md) for the run and its scope.
