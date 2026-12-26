@@ -21,7 +21,7 @@ Pull requests validate code; successful main pushes publish a versioned image.
 
 ## Result
 
-GitHub Actions passed the application tests and Docker build. Registry publication remains pending Docker Hub credentials. See [hosted verification](hosted-verification.md).
+GitHub Actions passed the tests and Docker build, then published the image to [Docker Hub](https://hub.docker.com/r/imran4511/csa10-actions). See [hosted verification](hosted-verification.md).
 
 ## Viva voce questions
 
