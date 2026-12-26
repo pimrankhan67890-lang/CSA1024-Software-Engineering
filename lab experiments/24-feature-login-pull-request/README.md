@@ -19,7 +19,7 @@ Implement a small login function on a feature branch and submit it for review be
 - Base branch: `main`
 - Status: merged on 2026-12-26
 
-The change was reviewed for the login result handling and absence of real credentials, then merged into `main`.
+The change was checked for login result handling and absence of real credentials, then merged into `main`. GitHub recorded no formal pull request reviews.
 
 ## Procedure
 
