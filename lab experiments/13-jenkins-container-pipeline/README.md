@@ -21,7 +21,7 @@ Jenkins reports successful checkout, validation and image build stages.
 
 ## Result
 
-Jenkinsfile and demo app are ready; Jenkins and Docker are unavailable here.
+The isolated Jenkins pipeline checked out the source, built the image and passed its smoke check. See [hosted verification](hosted-verification.md).
 
 ## Viva voce questions
 
