@@ -20,10 +20,10 @@ Prioritize online learning platform requirements using MoSCoW and Kano, then rec
 | [TM1925-22](https://pimrankhan67890.atlassian.net/browse/TM1925-22) | Peer-to-Peer Discussion Forums | Could Have | Excitement |
 | [TM1925-14](https://pimrankhan67890.atlassian.net/browse/TM1925-14) | Certificate Generation | Could Have | Excitement |
 
-Every Jira issue has the `lab-exp13` label plus its MoSCoW and Kano labels. JQL:
+Every Jira issue has the `lab-exp08` label plus its MoSCoW and Kano labels. JQL:
 
 ```jql
-project = TM1925 AND labels = "lab-exp13" ORDER BY priority DESC
+project = TM1925 AND labels = "lab-exp08" ORDER BY priority DESC
 ```
 
 ## Result
