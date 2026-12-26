@@ -11,7 +11,7 @@ Build, tag, publish, retrieve and run an image from Docker Hub.
 ## Procedure
 
 1. Build the included Nginx image and inspect docker images
-2. Authenticate with an access token and tag it as `192525062/static-web:1.0`
+2. Authenticate with an access token and tag it as `imran4511/static-web:1.0`
 3. Push, pull and run on port 8080
 4. Verify the page and remove the container
 
@@ -21,7 +21,7 @@ Docker Hub lists tag 1.0 and the pulled image serves the included site.
 
 ## Result
 
-The image built and served the page in the [hosted verification run](hosted-verification.md). The Docker Hub push and pull remain pending registry credentials.
+The [hosted verification run](hosted-verification.md) pushed and pulled both tags from [Docker Hub](https://hub.docker.com/r/imran4511/static-web) and served the pulled image.
 
 ## Viva voce questions
 

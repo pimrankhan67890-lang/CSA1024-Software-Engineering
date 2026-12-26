@@ -1,5 +1,7 @@
 # Experiment 17 hosted verification
 
-[Successful GitHub Actions run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52004686446) on 26 December 2026.
+[Successful GitHub Actions run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52009523603)
 
-The static image built and served HTTP 200 at /. The optional Docker Hub push and pull job was skipped because registry credentials were not supplied.
+[Docker Hub repository](https://hub.docker.com/r/imran4511/static-web)
+
+The workflow pushed and pulled tags 1.0 and latest, verified their image IDs match, and served the pulled image over HTTP.
