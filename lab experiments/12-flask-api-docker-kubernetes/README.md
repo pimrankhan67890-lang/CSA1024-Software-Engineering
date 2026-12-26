@@ -21,7 +21,7 @@ The API returns healthy JSON locally and through a Kubernetes Service.
 
 ## Result
 
-The Flask container and two-replica Kubernetes deployment passed hosted verification. Docker Hub publication remains pending registry credentials. See [hosted verification](hosted-verification.md).
+The Flask image was published to [Docker Hub](https://hub.docker.com/r/imran4511/csa10-flask-api), pulled, and verified in a two-replica Kubernetes deployment. See [hosted verification](hosted-verification.md).
 
 ## Viva voce questions
 
