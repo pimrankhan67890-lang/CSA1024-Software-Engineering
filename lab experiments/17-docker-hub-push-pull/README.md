@@ -40,3 +40,7 @@ Image source and commands are ready; Docker and Docker Hub credentials are unava
 **Q. What should replace a Docker password?**  
 **A.** A revocable access token.
 
+
+## GitHub verification
+
+After the repository changes are published, run [Verify container and Kubernetes labs](../../.github/workflows/container-lab-verification.yml) from the repository Actions tab. The workflow builds and runs the lab images and verifies the Kubernetes deployments on an ephemeral kind cluster. For Experiment 17, enable the optional publish step only after configuring Docker Hub secrets.
