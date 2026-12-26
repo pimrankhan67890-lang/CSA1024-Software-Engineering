@@ -19,3 +19,9 @@ Set the container registry username, token and cloud deployment hook in reposito
 ## Result
 
 The pipeline source is prepared. A live cloud deployment cannot be claimed until the account supplies registry and hosting credentials and a deployment target.
+
+## Local verification
+
+See [local-verification.md](local-verification.md) for the executed checks and their scope.
+
+GitHub runs workflows from the repository root. The active workflow is [Software engineering labs](../../.github/workflows/software-engineering-labs.yml). Run it manually with the experiment selected and publishing enabled after configuring the required secrets.
