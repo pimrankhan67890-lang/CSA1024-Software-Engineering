@@ -1,0 +1,43 @@
+# Experiment 18: Multi-Container Application on Kubernetes with Scaling
+
+**Student:** P Imran Khan  
+**Register number:** 192525062  
+**Manual section:** Experiment 18
+
+## Aim
+
+Deploy frontend, backend and database tiers, monitor them and scale the frontend.
+
+## Procedure
+
+1. Start a cluster and create namespace multiapp
+2. Build and publish frontend and backend images
+3. Apply the Secret template and tier manifests
+4. Check pods and services, visit the NodePort and scale frontend to four
+5. Delete the namespace after the lab
+
+## Expected output
+
+The frontend retrieves sample student records and four frontend replicas are Running.
+
+## Result
+
+Manifests and app sources are ready; Docker and Kubernetes are unavailable here.
+
+## Viva voce questions
+
+**Q. How do Kubernetes services find each other?**  
+**A.** Through Service DNS names.
+
+**Q. What is a PVC?**  
+**A.** A request for persistent storage.
+
+**Q. What does a ReplicaSet ensure?**  
+**A.** The desired number of matching pods.
+
+**Q. How does HPA differ from manual scale?**  
+**A.** HPA uses metrics; manual scale sets a chosen count.
+
+**Q. Why keep the database ClusterIP?**  
+**A.** It should be reachable only inside the cluster.
+

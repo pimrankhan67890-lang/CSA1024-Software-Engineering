@@ -1,0 +1,42 @@
+# Experiment 14: Continuous Deployment of a Dockerized Application using GitHub Actions
+
+**Student:** P Imran Khan  
+**Register number:** 192525062  
+**Manual section:** Experiment 14
+
+## Aim
+
+Automate validation and Docker image publishing for a containerized application.
+
+## Procedure
+
+1. Add the Flask app, Dockerfile and workflow
+2. Configure Docker Hub username and token as repository secrets
+3. Push to main and verify tests finish before image publishing
+4. Inspect the image tag and Actions logs
+
+## Expected output
+
+Pull requests validate code; successful main pushes publish a versioned image.
+
+## Result
+
+Workflow and app are prepared; GitHub Actions and registry need authenticated accounts.
+
+## Viva voce questions
+
+**Q. What is continuous deployment?**  
+**A.** Automatic release of a validated change.
+
+**Q. Why test before publishing?**  
+**A.** To keep failing code out of release images.
+
+**Q. Where should tokens live?**  
+**A.** In repository or organization secrets.
+
+**Q. What does `needs` do?**  
+**A.** Makes a job wait for another job.
+
+**Q. Why tag by commit SHA?**  
+**A.** It ties an image to its exact source revision.
+
