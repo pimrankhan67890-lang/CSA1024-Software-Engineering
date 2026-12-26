@@ -1,0 +1,61 @@
+PS> Initialize repository
+git init -b main
+Initialized empty Git repository in C:/Users/imran/OneDrive/Music/Videos/Pictures/Documents/ChatGPT/lab experiments/.exp15-demo-local/.git/
+
+PS> Create baseline
+git add README.md; git commit -m "Add baseline README"
+[main (root-commit) b2b690c] Add baseline README
+ 1 file changed, 2 insertions(+)
+ create mode 100644 README.md
+
+PS> Create feature branch and edit the shared line
+git switch -c feature-login; git add README.md; git commit -m "Require login for every user"
+git.exe : Switched to a new branch 'feature-login'
+At C:\Users\imran\OneDrive\Music\Videos\Pictures\Documents\ChatGPT\lab experiments\run_exp15_demo.ps1:20 char:13
++ $feature = (& git -C $demoRoot switch -c feature-login 2>&1 | Out-Str ...
++             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to a new branch 'feature-login':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+[feature-login 69ca02d] Require login for every user
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+PS> Change the same line on main
+git switch main; git add README.md; git commit -m "Keep login optional in first release"
+git.exe : Switched to branch 'main'
+At C:\Users\imran\OneDrive\Music\Videos\Pictures\Documents\ChatGPT\lab experiments\run_exp15_demo.ps1:24 char:10
++ $main = (& git -C $demoRoot switch main 2>&1 | Out-String).Trim()
++          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Switched to branch 'main':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+[main ae0b457] Keep login optional in first release
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+PS> Merge feature branch
+git merge feature-login
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+
+PS> Inspect conflict markers
+git status --short; Get-Content README.md
+UU README.md
+# Lab Project
+<<<<<<< HEAD
+Login scope: optional for the first release.
+=======
+Login scope: required for every user.
+>>>>>>> feature-login
+
+PS> Resolve and commit
+git add README.md; git commit -m "Resolve login scope merge conflict"
+[main 080abab] Resolve login scope merge conflict
+
+PS> Verify final history and clean tree
+git status --short; git log --oneline --graph --decorate
+
+*   080abab (HEAD -> main) Resolve login scope merge conflict
+|\  
+| * 69ca02d (feature-login) Require login for every user
+* | ae0b457 Keep login optional in first release
+|/  
+* b2b690c Add baseline README
