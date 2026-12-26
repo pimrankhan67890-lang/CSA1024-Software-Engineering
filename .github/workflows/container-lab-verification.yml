@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       publish_hub:
-        description: Publish and pull the Experiment 17 image from Docker Hub
+        description: Publish and verify the Experiment 12 and 17 images on Docker Hub
         type: boolean
         default: false
 permissions:
@@ -36,16 +36,41 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - name: Push and pull the Experiment 17 image
+      - name: Push and pull the Experiment 12 and 17 images
         env:
           HUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
         run: |
           set -euo pipefail
-          image="$HUB_USER/csa10-static:${GITHUB_SHA}"
+          image="$HUB_USER/csa10-static:1.0"
           docker build -t "$image" 'lab experiments/17-docker-hub-push-pull'
           docker push "$image"
           docker image rm "$image"
           docker pull "$image"
+          id=$(docker run -d -p '127.0.0.1::80' "$image")
+          port=$(docker port "$id" 80/tcp | sed 's/.*://')
+          curl --fail --retry 20 --retry-all-errors --retry-delay 1 "http://127.0.0.1:$port/"
+          docker rm -f "$id"
+          image="$HUB_USER/csa10-flask-api:1.0"
+          docker build -t "$image" 'lab experiments/12-flask-api-docker-kubernetes'
+          docker push "$image"
+          docker image rm "$image"
+          docker pull "$image"
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: registry-lab
+      - name: Verify the published API on Kubernetes
+        env:
+          HUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          set -euo pipefail
+          kind load docker-image --name registry-lab "$HUB_USER/csa10-flask-api:1.0"
+          sed "s|docker.io/USERNAME/|docker.io/$HUB_USER/|g" 'lab experiments/12-flask-api-docker-kubernetes/k8s/deployment.yaml' > "$RUNNER_TEMP/api.yaml"
+          kubectl apply -f "$RUNNER_TEMP/api.yaml" -f 'lab experiments/12-flask-api-docker-kubernetes/k8s/service.yaml'
+          kubectl rollout status deployment/csa10-flask-api --timeout=180s
+          kubectl port-forward service/csa10-flask-api 18080:80 > "$RUNNER_TEMP/api-forward.log" 2>&1 &
+          forward=$!
+          trap 'kill "$forward" || true' EXIT
+          curl --fail --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:18080/health
   kubernetes:
     runs-on: ubuntu-latest
     steps:
