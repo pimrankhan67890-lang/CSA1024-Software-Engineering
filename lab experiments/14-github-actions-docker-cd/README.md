@@ -21,7 +21,7 @@ Pull requests validate code; successful main pushes publish a versioned image.
 
 ## Result
 
-Workflow and app are prepared; GitHub Actions and registry need authenticated accounts.
+GitHub Actions passed the application tests and Docker build. Registry publication remains pending Docker Hub credentials. See [hosted verification](hosted-verification.md).
 
 ## Viva voce questions
 
