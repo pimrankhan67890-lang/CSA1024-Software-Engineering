@@ -47,4 +47,6 @@ Open [lexicographic-swap.rap](lexicographic-swap.rap) in RAPTOR Avalonia and run
 
 The rendered [flowchart](flowchart.png) and its [PlantUML source](flowchart.puml) show the algorithm. The image is a diagram rendering, not a RAPTOR screenshot.
 
+The [native verification run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52005834637) loaded and parsed the chart using RAPTOR Avalonia's own file loader. The desktop interface was not used.
+
 The flowchart enumerates position pairs, builds each global swap from the original string, and retains the smallest candidate. Repeated letters may cause duplicate candidates, which do not change the result.
