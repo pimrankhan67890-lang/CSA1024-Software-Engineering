@@ -19,11 +19,11 @@ Demonstrate contribution through a fork, feature branch and pull request.
 
 The course repository belongs to the student. I prepared the exercise locally using [First Contributions](https://github.com/firstcontributions/first-contributions), a training repository that explicitly invites beginner pull requests. Its instructions are in the upstream README.
 
-The local clone has `upstream` pointing to the training repository and `origin` pointing to the proposed student fork. Branch `add-p-imran-khan` contains commit `8ac4c2e`, which adds the student's GitHub profile to `Contributors.md`.
+The local clone has `upstream` pointing to the training repository and `origin` pointing to the [student fork](https://github.com/pimrankhan67890-lang/first-contributions). Branch `add-p-imran-khan` contains commit `8ac4c2e`, which adds the student's GitHub profile to `Contributors.md`.
 
 ## Result
 
-The branch and commit are ready locally. The hosted fork, push and upstream pull request still require approval to publish the contribution to the training repository.
+The branch was pushed to the fork and [pull request 130678](https://github.com/firstcontributions/first-contributions/pull/130678) was opened against the upstream repository. The request was open at verification time.
 
 ## Viva voce questions
 
