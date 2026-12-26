@@ -21,8 +21,8 @@ Demonstrate a contribution from a fork through a feature branch and a pull reque
 
 ## Current state
 
-The local clone has an `upstream` remote for First Contributions, a proposed `origin` for the student's fork, and branch `add-p-imran-khan` at commit `8ac4c2e`. This is the same training contribution prepared in Experiment 9, so one upstream pull request can demonstrate both exercises.
+The clone has an `upstream` remote for First Contributions and `origin` for the [student fork](https://github.com/pimrankhan67890-lang/first-contributions). Branch `add-p-imran-khan` was pushed at commit `8ac4c2e` and submitted in [pull request 130678](https://github.com/firstcontributions/first-contributions/pull/130678). This is the same training contribution used in Experiment 9.
 
 ## Result
 
-The local feature branch and commit are ready. Creating the hosted fork and opening the upstream pull request remain pending approval to publish.
+The fork, feature branch and upstream pull request were created. The pull request was open at verification time.
