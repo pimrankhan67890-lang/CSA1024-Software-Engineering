@@ -21,7 +21,7 @@ The commit appears on the remote branch and local status is synchronized.
 
 ## Result
 
-Commands are ready; no changes were pushed to the public course repository.
+The personal project README was staged and committed locally as `e7f698d`. The branch was one commit ahead of its remote. See [git-session.txt](git-session.txt). The commit still needs to be pushed to the personal project on GitHub.
 
 ## Viva voce questions
 

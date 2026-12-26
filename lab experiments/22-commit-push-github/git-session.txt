@@ -1,0 +1,10 @@
+Experiment 22 - local commit in personal project
+> git add README.md
+> git diff --cached --stat
+ README.md | 4 ++++
+ 1 file changed, 4 insertions(+)
+> git commit -m "Document local development workflow"
+[main e7f698d] Document local development workflow
+ 1 file changed, 4 insertions(+)
+> git status -sb
+## main...origin/main [ahead 1]
