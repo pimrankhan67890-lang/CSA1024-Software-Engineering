@@ -20,7 +20,7 @@ Input SoftwareEngineering produces Total Number of Characters = 19.
 
 ## Result
 
-The Python reference returned 19 for SoftwareEngineering. The native flowchart is prepared for RAPTOR Avalonia. Its execution in RAPTOR remains unverified.
+The Python reference returned 19 for SoftwareEngineering. The native flowchart also passed headless sample execution using RAPTOR Avalonia's loader, parser and runtime.
 
 ## Viva voce questions
 
@@ -46,4 +46,4 @@ Open [string-length.rap](string-length.rap) in RAPTOR Avalonia and run it. This 
 
 The rendered [flowchart](flowchart.png) and its [PlantUML source](flowchart.puml) show the algorithm. The image is a diagram rendering, not a RAPTOR screenshot.
 
-The [native verification run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52005834637) loaded and parsed the chart using RAPTOR Avalonia's own file loader. The desktop interface was not used.
+The [native verification run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52006218669) loaded and executed the chart using RAPTOR Avalonia's parser and runtime through the included headless harness. Inputs included SoftwareEngineering, an empty string and a string with a space. The desktop interface was not used.
