@@ -8,13 +8,13 @@ index 5ad2e28..34c6ce7 100644
 --- a/README.md
 +++ b/README.md
 @@ -23,6 +23,10 @@ Create a version-controlled project repository with a clear README so that the p
- 
+
  The default branch is `main`. Feature work should use a named branch, include a focused commit, and be merged after review.
- 
+
 +## Local development
 +
 +Clone the repository, open the project directory and run `git status` before editing. Use `git diff` to review changes and commit them on a feature branch.
 +
  ## Result
- 
+
  The project repository has been created and initialized with this README. The lab evidence is maintained in the [CSA1024 Software Engineering repository](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/tree/main/lab%20experiments/20-create-github-repository-readme).
