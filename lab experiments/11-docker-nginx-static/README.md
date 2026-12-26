@@ -40,3 +40,7 @@ Source and Dockerfile are ready; Docker is unavailable here, so the run is not c
 **Q. How do you stop a container?**  
 **A.** Use `docker stop` with its name or ID.
 
+
+## GitHub verification
+
+After the repository changes are published, run [Verify container and Kubernetes labs](../../.github/workflows/container-lab-verification.yml) from the repository Actions tab. The workflow builds and runs the lab images and verifies the Kubernetes deployments on an ephemeral kind cluster. For Experiment 17, enable the optional publish step only after configuring Docker Hub secrets.

@@ -1,0 +1,84 @@
+name: Verify container and Kubernetes labs
+on:
+  workflow_dispatch:
+    inputs:
+      publish_hub:
+        description: Publish and pull the Experiment 17 image from Docker Hub
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run lab images
+        shell: bash
+        run: |
+          set -euo pipefail
+          for spec in '11-docker-nginx-static:80:/' '12-flask-api-docker-kubernetes:5000:/health' '13-jenkins-container-pipeline:5000:/health' '16-flask-todo-docker:5000:/' '17-docker-hub-push-pull:80:/'; do
+            IFS=: read -r folder port path <<< "$spec"
+            docker build -t "csa10-$folder" "lab experiments/$folder"
+            id=$(docker run -d -p "127.0.0.1::$port" "csa10-$folder")
+            hostport=$(docker port "$id" "$port/tcp" | sed 's/.*://')
+            curl --fail --retry 20 --retry-all-errors --retry-delay 1 "http://127.0.0.1:$hostport$path" > /dev/null
+            docker logs "$id"
+            docker rm -f "$id"
+          done
+  publish-hub:
+    if: inputs.publish_hub
+    needs: containers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - name: Push and pull the Experiment 17 image
+        env:
+          HUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
+        run: |
+          set -euo pipefail
+          image="$HUB_USER/csa10-static:${GITHUB_SHA}"
+          docker build -t "$image" 'lab experiments/17-docker-hub-push-pull'
+          docker push "$image"
+          docker image rm "$image"
+          docker pull "$image"
+  kubernetes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: helm/kind-action@v1
+        with:
+          cluster_name: lab
+      - name: Deploy and verify the lab services
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker build -t docker.io/lab-local/csa10-flask-api:1.0 'lab experiments/12-flask-api-docker-kubernetes'
+          docker build -t docker.io/lab-local/csa10-backend:1.0 'lab experiments/18-kubernetes-multi-container-scaling/backend'
+          docker build -t docker.io/lab-local/csa10-frontend:1.0 'lab experiments/18-kubernetes-multi-container-scaling/frontend'
+          kind load docker-image --name lab docker.io/lab-local/csa10-flask-api:1.0 docker.io/lab-local/csa10-backend:1.0 docker.io/lab-local/csa10-frontend:1.0
+          sed 's|docker.io/USERNAME/|docker.io/lab-local/|g' 'lab experiments/12-flask-api-docker-kubernetes/k8s/deployment.yaml' > "$RUNNER_TEMP/api.yaml"
+          kubectl apply -f "$RUNNER_TEMP/api.yaml" -f 'lab experiments/12-flask-api-docker-kubernetes/k8s/service.yaml'
+          kubectl rollout status deployment/csa10-flask-api --timeout=180s
+          kubectl port-forward service/csa10-flask-api 18080:80 > "$RUNNER_TEMP/api-forward.log" 2>&1 &
+          forward=$!
+          curl --fail --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:18080/health
+          kill "$forward"
+          sed 's|docker.io/USERNAME/|docker.io/lab-local/|g' 'lab experiments/18-kubernetes-multi-container-scaling/k8s/app.yaml' > "$RUNNER_TEMP/multiapp.yaml"
+          kubectl create namespace multiapp
+          kubectl apply -f 'lab experiments/18-kubernetes-multi-container-scaling/k8s/mysql.yaml'
+          kubectl apply -f "$RUNNER_TEMP/multiapp.yaml"
+          kubectl rollout status deployment/mysql -n multiapp --timeout=240s
+          kubectl rollout status deployment/backend -n multiapp --timeout=180s
+          kubectl scale deployment/frontend -n multiapp --replicas=4
+          kubectl rollout status deployment/frontend -n multiapp --timeout=180s
+          kubectl get pods,services -n multiapp
+          kubectl port-forward service/frontend-service -n multiapp 18081:80 > "$RUNNER_TEMP/frontend-forward.log" 2>&1 &
+          forward=$!
+          curl --fail --retry 40 --retry-all-errors --retry-delay 2 http://127.0.0.1:18081/api/students
+          kill "$forward"
+          kubectl delete namespace multiapp
