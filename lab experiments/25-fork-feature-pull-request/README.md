@@ -10,7 +10,7 @@ Demonstrate a contribution from a fork through a feature branch and a pull reque
 
 ## Deliverables
 
-[`CONTRIBUTING.md`](CONTRIBUTING.md) records the contribution rules. The live exercise needs a source repository owned by a teammate or another approved maintainer.
+[`CONTRIBUTING.md`](CONTRIBUTING.md) records the contribution rules. The [First Contributions](https://github.com/firstcontributions/first-contributions) training repository explicitly invites beginner contributions and is prepared as the upstream for the local exercise.
 
 ## Procedure
 
@@ -21,8 +21,8 @@ Demonstrate a contribution from a fork through a feature branch and a pull reque
 
 ## Current state
 
-GitHub access is connected. The course repository and new personal project are both owned by the student, so neither can be forked back into the same account. No teammate or instructor source repository was supplied; I have not created a pull request against an unrelated project.
+The local clone has an `upstream` remote for First Contributions, a proposed `origin` for the student's fork, and branch `add-p-imran-khan` at commit `8ac4c2e`. This is the same training contribution prepared in Experiment 9, so one upstream pull request can demonstrate both exercises.
 
 ## Result
 
-The procedure and contribution notes are ready. The fork, feature branch and upstream pull request remain pending an approved source repository.
+The local feature branch and commit are ready. Creating the hosted fork and opening the upstream pull request remain pending approval to publish.
