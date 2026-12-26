@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: csa10-flask-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: csa10-flask-api
+  template:
+    metadata:
+      labels:
+        app: csa10-flask-api
+    spec:
+      containers:
+        - name: api
+          image: docker.io/USERNAME/csa10-flask-api:1.0
+          ports:
+            - containerPort: 5000
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 3
+            periodSeconds: 5

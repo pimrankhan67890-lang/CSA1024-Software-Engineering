@@ -1,0 +1,6 @@
+Issue,Priority,Story points,Sprint,Acceptance criteria
+Create User Registration Page,Highest,5,Sprint 1,User can enter required details and see validation errors
+Develop API for Login,Highest,8,Sprint 1,Valid credentials return success and invalid credentials are rejected
+Design Home Page,High,5,Sprint 1,Home page displays navigation and primary content
+Test Login Functionality,Medium,3,Sprint 1,Test cases cover valid and invalid login inputs
+Deploy Application,Medium,5,Sprint 1,Application is reachable in the target lab environment

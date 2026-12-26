@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+actor Administrator as Admin
+actor "Security Personnel" as Guard
+actor "Accounts Officer" as Accounts
+rectangle "College Security Management System" {
+  usecase Login
+  usecase "Assign Duty" as U1
+  usecase "View Duty Schedule" as U2
+  usecase "Apply Leave" as U3
+  usecase "Approve Leave" as U4
+  usecase "Record Attendance" as U5
+  usecase "Update Duty Status" as U6
+  usecase "Calculate Salary" as U7
+  usecase "Generate Salary Report" as U8
+  usecase Logout
+}
+Admin -- Login
+Admin -- U1
+Admin -- U4
+Admin -- U6
+Guard -- Login
+Guard -- U2
+Guard -- U3
+Guard -- U5
+Accounts -- Login
+Accounts -- U7
+Accounts -- U8
+Admin -- Logout
+Guard -- Logout
+Accounts -- Logout
+@enduml

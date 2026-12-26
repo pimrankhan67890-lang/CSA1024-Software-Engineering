@@ -1,0 +1,9 @@
+pipeline {
+  agent any
+  stages {
+    stage("Checkout") { steps { checkout scm } }
+    stage("Validate") { steps { sh "python -m py_compile app.py" } }
+    stage("Build image") { steps { sh "docker build -t csa10-demo:${BUILD_NUMBER} ." } }
+  }
+  post { always { echo "Pipeline finished; remove test images when no longer needed." } }
+}

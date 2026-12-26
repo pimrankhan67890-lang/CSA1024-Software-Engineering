@@ -1,0 +1,21 @@
+@startuml
+start
+:Browse restaurants and menus;
+:Select food items and quantities;
+:Submit order;
+:Authorize payment;
+if (Payment successful?) then (yes)
+  :Send order to restaurant;
+  if (Restaurant accepts?) then (yes)
+    :Assign delivery agent;
+    :Track pickup and delivery;
+    :Mark order complete;
+  else (no)
+    :Cancel order and refund payment;
+  endif
+else (no)
+  :Show payment failure;
+  :Allow retry or cancel;
+endif
+stop
+@enduml

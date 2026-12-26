@@ -1,0 +1,69 @@
+@startuml
+skinparam classAttributeIconSize 0
+class Customer {
+  +customerId: int
+  +name: string
+  +email: string
+  +browseRestaurants()
+  +placeOrder()
+  +trackOrder()
+}
+class Restaurant {
+  +restaurantId: int
+  +name: string
+  +address: string
+  +acceptOrder()
+  +updateOrderStatus()
+}
+class Menu {
+  +menuId: int
+  +updatedAt: datetime
+  +publish()
+}
+class FoodItem {
+  +itemId: int
+  +name: string
+  +price: decimal
+  +available: bool
+}
+class Order {
+  +orderId: int
+  +createdAt: datetime
+  +status: OrderStatus
+  +calculateTotal()
+  +cancel()
+}
+class OrderLine {
+  +quantity: int
+  +unitPrice: decimal
+  +subtotal(): decimal
+}
+class Payment {
+  +paymentId: int
+  +amount: decimal
+  +state: PaymentState
+  +authorize()
+  +refund()
+}
+class DeliveryAgent {
+  +agentId: int
+  +name: string
+  +acceptDelivery()
+  +updateLocation()
+}
+class Delivery {
+  +deliveryId: int
+  +status: string
+  +pickupAt: datetime
+  +complete()
+}
+Customer "1" -- "0..*" Order : places
+Restaurant "1" o-- "1" Menu : offers
+Menu "1" *-- "1..*" FoodItem : contains
+Restaurant "1" -- "0..*" Order : fulfills
+Order "1" *-- "1..*" OrderLine
+OrderLine "0..*" --> "1" FoodItem
+Order "1" *-- "0..1" Payment
+Order "1" *-- "0..1" Delivery
+DeliveryAgent "1" -- "0..*" Delivery : handles
+@enduml

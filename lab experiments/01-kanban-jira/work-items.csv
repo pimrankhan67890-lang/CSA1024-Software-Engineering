@@ -1,0 +1,6 @@
+Key,Summary,Status,Priority,Owner,Acceptance criteria
+KAN-1,Restaurant Listing,To Do,High,192525062,Show restaurants with name and rating
+KAN-2,Add Food to Cart,To Do,High,192525062,Add and remove menu items
+KAN-3,User Registration,In Progress,High,192525062,Validate required registration fields
+KAN-4,Payment Integration,Done,High,192525062,Return a payment confirmation state
+KAN-5,Design Login Page,Done,Medium,192525062,Provide accessible username and password fields

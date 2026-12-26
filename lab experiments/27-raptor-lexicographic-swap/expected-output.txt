@@ -1,0 +1,2 @@
+Input: ccad
+Modified string = aacd; swap = (a, c)

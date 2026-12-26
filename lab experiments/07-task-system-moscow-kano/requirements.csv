@@ -1,0 +1,5 @@
+Requirement,MoSCoW,Kano,Jira labels,Reason
+User Login and Role Assignment,Must Have,Basic,MoSCoW-Must; Kano-Basic,Access control is essential and expected
+Task Creation and Assignment,Must Have,Basic,MoSCoW-Must; Kano-Basic,The core work item must be created and owned
+Task Prioritization and Deadlines,Should Have,Performance,MoSCoW-Should; Kano-Performance,Better due dates and ordering improve team planning
+Progress Tracking and Reporting,Could Have,Excitement,MoSCoW-Could; Kano-Excitement,Helpful visibility but not required for first use

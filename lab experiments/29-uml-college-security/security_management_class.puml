@@ -1,0 +1,63 @@
+@startuml
+skinparam classAttributeIconSize 0
+class SecurityPersonnel {
+  +personnelId: int
+  +name: string
+  +phone: string
+  +recordAttendance()
+  +requestLeave()
+}
+class DutySchedule {
+  +scheduleId: int
+  +dutyDate: date
+  +startTime: time
+  +endTime: time
+  +assign()
+  +changeLocation()
+}
+class CampusLocation {
+  +locationId: int
+  +name: string
+  +zone: string
+}
+class Attendance {
+  +attendanceId: int
+  +date: date
+  +checkIn: time
+  +checkOut: time
+  +verify()
+}
+class Leave {
+  +leaveId: int
+  +fromDate: date
+  +toDate: date
+  +status: string
+  +submit()
+  +approve()
+}
+class Salary {
+  +salaryId: int
+  +month: string
+  +dutyCount: int
+  +leaveCount: int
+  +amount: decimal
+  +calculate()
+}
+class Administrator {
+  +userId: int
+  +assignDuty()
+  +approveLeave()
+}
+class AccountsOfficer {
+  +userId: int
+  +generateSalaryReport()
+}
+SecurityPersonnel "1" -- "0..*" DutySchedule : assigned
+DutySchedule "0..*" --> "1" CampusLocation : covers
+SecurityPersonnel "1" -- "0..*" Attendance : records
+SecurityPersonnel "1" -- "0..*" Leave : requests
+SecurityPersonnel "1" -- "0..*" Salary : earns
+Administrator "1" -- "0..*" DutySchedule : assigns
+Administrator "1" -- "0..*" Leave : approves
+AccountsOfficer "1" -- "0..*" Salary : reports
+@enduml

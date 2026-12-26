@@ -1,0 +1,30 @@
+@startuml
+left to right direction
+actor Customer
+actor Restaurant
+actor "Delivery Agent" as Agent
+actor Administrator as Admin
+rectangle "Online Food Delivery System" {
+  usecase "Browse Restaurants" as U1
+  usecase "View Menu" as U2
+  usecase "Place Order" as U3
+  usecase "Make Payment" as U4
+  usecase "Track Order" as U5
+  usecase "Manage Menu" as U6
+  usecase "Update Order Status" as U7
+  usecase "Accept Delivery Request" as U8
+  usecase "Update Delivery Status" as U9
+  usecase "Manage Users and Restaurants" as U10
+}
+Customer -- U1
+Customer -- U2
+Customer -- U3
+Customer -- U4
+Customer -- U5
+Restaurant -- U6
+Restaurant -- U7
+Agent -- U8
+Agent -- U9
+Admin -- U10
+U3 .> U4 : <<include>>
+@enduml

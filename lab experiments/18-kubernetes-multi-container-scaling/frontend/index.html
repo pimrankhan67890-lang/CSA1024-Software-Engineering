@@ -1,0 +1,1 @@
+<!doctype html><meta charset="utf-8"><title>Student List</title><h1>Student List</h1><ul id="students"></ul><script>fetch("/api/students").then(r=>r.json()).then(rows=>{document.querySelector("#students").innerHTML=rows.map(s=>`<li>${s.id} — ${s.name} (${s.dept})</li>`).join("")})</script>

@@ -1,0 +1,11 @@
+ID,Requirement,MoSCoW,Impact,Feasibility,Justification
+R1,Search books by title and author,Must Have,High,High,Core discovery task for all users
+R2,Online book reservation,Must Have,High,Medium,Essential self-service and reduces queue conflicts
+R3,Monthly borrowed-book reports,Should Have,High,Medium,Supports administration after core circulation works
+R4,Overdue email notifications,Should Have,Medium,High,Low effort and improves timely returns
+R5,QR code borrowing and returns,Could Have,Medium,Medium,Speeds circulation but depends on device support
+R6,Librarian dashboard,Must Have,High,High,Needed for daily circulation work
+R7,Book reviews and ratings,Could Have,Medium,Medium,Useful discovery feature but not required for borrowing
+R8,User-assistance chatbot,Won't Have,Low,Low,High build and maintenance cost for initial release
+R9,Mobile application,Won't Have,Medium,Low,Large effort while responsive web is sufficient initially
+R10,Multi-language support,Could Have,Medium,Medium,Valuable to more users but can follow core release

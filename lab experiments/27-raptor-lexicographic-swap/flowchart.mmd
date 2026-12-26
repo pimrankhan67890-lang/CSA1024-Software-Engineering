@@ -1,0 +1,13 @@
+flowchart TD
+  A([Start]) --> B[/Input lowercase string/]
+  B --> C[best = input; bestPair = none]
+  C --> D[For every pair of distinct letters in input]
+  D --> E[Build simultaneous global swap candidate]
+  E --> F{candidate < best?}
+  F -- Yes --> G[best = candidate; save pair]
+  F -- No --> H[Keep current best]
+  G --> I{More pairs?}
+  H --> I
+  I -- Yes --> D
+  I -- No --> J[/Output best string/]
+  J --> K([End])

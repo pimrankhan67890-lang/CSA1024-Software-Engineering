@@ -1,0 +1,20 @@
+@startuml
+start
+:Administrator logs in;
+:Assign duty schedule and location;
+:Personnel views schedule;
+:Perform duty;
+if (Leave requested?) then (yes)
+  :Administrator reviews leave;
+  if (Leave approved?) then (yes)
+    :Record approved leave;
+  else (no)
+    :Keep assigned duty;
+  endif
+else (no)
+  :Record attendance and duty status;
+endif
+:At month end, calculate salary from duties and leave;
+:Accounts officer generates salary report;
+stop
+@enduml

@@ -1,0 +1,9 @@
+Nodes N = 13
+Edges E = 17
+Predicate nodes = 5
+Connected components P = 1
+
+V(G) = E - N + 2P = 17 - 13 + 2(1) = 6
+V(G) = predicate nodes + 1 = 5 + 1 = 6
+
+Conclusion: 6 independent basis paths; plan at least 6 basis-path tests.
