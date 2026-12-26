@@ -12,7 +12,7 @@ Provide reliable book discovery, borrowing and administrative reporting.
 The five tasks are available in project TM1925. Add a Jira Issues macro configured with this JQL:
 
 ```jql
-project = TM1925 AND labels = "lab-exp11" ORDER BY priority DESC, status ASC
+project = TM1925 AND labels = "lab-exp06" ORDER BY priority DESC, status ASC
 ```
 
 Show key, summary, priority and status.

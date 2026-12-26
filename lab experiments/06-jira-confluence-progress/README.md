@@ -19,15 +19,15 @@ Track five Library Management System work items in Jira and link a live status v
 | [TM1925-17](https://pimrankhan67890.atlassian.net/browse/TM1925-17) | Design Admin Dashboard | To Do |
 | [TM1925-9](https://pimrankhan67890.atlassian.net/browse/TM1925-9) | Test Library Management System | To Do |
 
-The sample progress is **2 of 5 Done (40%)**. Filter the board by the `lab-exp11` label. JQL for the issue list:
+The sample progress is **2 of 5 Done (40%)**. Filter the board by the `lab-exp06` label. JQL for the issue list:
 
 ```jql
-project = TM1925 AND labels = "lab-exp11" ORDER BY priority DESC, status ASC
+project = TM1925 AND labels = "lab-exp06" ORDER BY priority DESC, status ASC
 ```
 
 ## Confluence status
 
-The page draft and macro-ready JQL are included in [confluence-page-draft.md](confluence-page-draft.md). The connected Atlassian site currently exposes Jira but its Confluence search endpoint returns 404 (“site probably doesn't have Confluence”), so a live Confluence page and screenshot could not be created.
+The page draft and macro-ready JQL are included in [confluence-page-draft.md](confluence-page-draft.md). The connected Atlassian site lists Jira and Confluence access, but the Confluence space-list endpoint returns 404 (“site probably doesn't have Confluence”), so a live Confluence page and screenshot could not be created.
 
 ## Result
 
