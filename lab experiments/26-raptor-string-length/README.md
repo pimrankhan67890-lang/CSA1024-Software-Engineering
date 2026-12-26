@@ -20,7 +20,7 @@ Input SoftwareEngineering produces Total Number of Characters = 19.
 
 ## Result
 
-Flowchart source and Python reference are ready; RAPTOR is not installed here.
+The Python reference returned 19 for SoftwareEngineering. The native flowchart is prepared for RAPTOR Avalonia. Its execution in RAPTOR remains unverified.
 
 ## Viva voce questions
 
@@ -39,3 +39,9 @@ Flowchart source and Python reference are ready; RAPTOR is not installed here.
 **Q. What is the flow order?**  
 **A.** Input, calculate length, output, end.
 
+
+## Native flowchart
+
+Open [string-length.rap](string-length.rap) in RAPTOR Avalonia and run it. This XML format may not open in older Windows-only RAPTOR editions.
+
+The rendered [flowchart](flowchart.png) and its [PlantUML source](flowchart.puml) show the algorithm. The image is a diagram rendering, not a RAPTOR screenshot.

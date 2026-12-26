@@ -1,0 +1,7 @@
+@startuml
+start
+:Input str;
+:length := Length_Of(str);
+:Display "Total Number of Characters = " + length;
+stop
+@enduml
