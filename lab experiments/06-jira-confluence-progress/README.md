@@ -27,8 +27,8 @@ project = TM1925 AND labels = "lab-exp06" ORDER BY priority DESC, status ASC
 
 ## Confluence status
 
-The page draft and macro-ready JQL are included in [confluence-page-draft.md](confluence-page-draft.md). The connected Atlassian site lists Jira and Confluence access, but the Confluence space-list endpoint returns 404 (“site probably doesn't have Confluence”), so a live Confluence page and screenshot could not be created.
+The live [Library Management System – Jira Progress Tracking](https://pimrankhan67890.atlassian.net/wiki/spaces/CSA1024LAB/pages/65793/Library+Management+System+Jira+Progress+Tracking) page contains a Jira Issues macro and links to all five issues. The page was created in the CSA1024LAB space and its saved content was verified through the Confluence connector. The [page draft](confluence-page-draft.md) is retained as a reusable template.
 
 ## Result
 
-All five Jira tasks are live and show 40% completion. The Confluence page remains a prepared draft until Confluence is enabled on this site.
+All five Jira tasks are live and show 40% completion. The linked Confluence page includes the live Jira query and the issue links.

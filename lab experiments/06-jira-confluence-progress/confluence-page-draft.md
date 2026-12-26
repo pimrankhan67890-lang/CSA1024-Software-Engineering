@@ -29,4 +29,4 @@ Show key, summary, priority and status.
 
 **2 / 5 issues Done (40%)**
 
-Use a 40% progress indicator. Refresh the macro when issue status changes. A live Confluence page was not available because the connected Atlassian site currently returns 404 for Confluence search.
+The live [Confluence page](https://pimrankhan67890.atlassian.net/wiki/spaces/CSA1024LAB/pages/65793/Library+Management+System+Jira+Progress+Tracking) includes the Jira query. The 40% figure is the initial snapshot.
