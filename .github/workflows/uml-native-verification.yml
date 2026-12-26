@@ -1,0 +1,55 @@
+name: Verify native UML projects
+on:
+  push:
+    branches: [main, lab-uml-native-check]
+    paths:
+      - 'lab experiments/28-uml-food-delivery/**'
+      - 'lab experiments/29-uml-college-security/**'
+      - '.github/workflows/uml-native-verification.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Umbrello
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y umbrello xvfb
+      - name: Load and export both projects
+        shell: bash
+        run: |
+          set -euo pipefail
+          UMBRELLO=$(command -v umbrello || command -v umbrello6 || command -v umbrello5)
+          mkdir -p "$RUNNER_TEMP/uml-exports/28" "$RUNNER_TEMP/uml-exports/29"
+          xvfb-run -a "$UMBRELLO" --export png --directory "$RUNNER_TEMP/uml-exports/28" \
+            "$GITHUB_WORKSPACE/lab experiments/28-uml-food-delivery/Online_Food_Delivery_System.xmi"
+          xvfb-run -a "$UMBRELLO" --export png --directory "$RUNNER_TEMP/uml-exports/29" \
+            "$GITHUB_WORKSPACE/lab experiments/29-uml-college-security/Online_Security_Management_System.xmi"
+          python3 - <<'PY'
+          import os, pathlib, struct
+          root = pathlib.Path(os.environ["RUNNER_TEMP"]) / "uml-exports"
+          for n in ("28", "29"):
+              # Some Umbrello versions create an empty default view while opening a project.
+              default = root / n / "class diagram.png"
+              if default.exists():
+                  data = default.read_bytes()
+                  assert max(struct.unpack(">II", data[16:24])) <= 30, "Unexpected default view"
+                  default.unlink()
+              files = sorted((root / n).rglob("*.png"))
+              print(n, [(f.name, f.stat().st_size) for f in files])
+              assert len(files) == 3, f"Expected three exported diagrams for {n}"
+              for f in files:
+                  data = f.read_bytes()
+                  assert data[:8] == b"\x89PNG\r\n\x1a\n"
+                  width, height = struct.unpack(">II", data[16:24])
+                  assert width > 100 and height > 100 and len(data) > 2000
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: umbrello-native-exports
+          path: ${{ runner.temp }}/uml-exports
+          if-no-files-found: error

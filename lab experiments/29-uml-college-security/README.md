@@ -22,7 +22,19 @@ Model personnel duties, attendance, leave approval and monthly salary reporting.
 
 ## Result
 
-All three diagrams were rendered with PlantUML. The editable sources and PNG exports are included. An Umbrello project file was not produced.
+All three diagrams were rendered with PlantUML. The editable sources and PNG exports are included.
+
+## Native Umbrello project
+
+Open [Online Security Management System](Online_Security_Management_System.xmi) in Umbrello. The project contains class, use case and activity diagrams.
+
+The [Umbrello verification run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52017724539) loaded the project and exported the following images.
+
+- [Class diagram](evidence/umbrello/class.png)
+- [Use case diagram](evidence/umbrello/use-case.png)
+- [Activity diagram](evidence/umbrello/activity.png)
+
+The XMI project was generated from the included PlantUML sources and checked using Umbrello's command-line exporter.
 
 ## Viva voce
 

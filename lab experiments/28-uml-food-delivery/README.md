@@ -24,6 +24,18 @@ Model the entities, actors and order workflow of an online food delivery system.
 
 All three diagrams were rendered with PlantUML. The editable sources and PNG exports are included.
 
+## Native Umbrello project
+
+Open [Online Food Delivery System](Online_Food_Delivery_System.xmi) in Umbrello. The project contains class, use case and activity diagrams.
+
+The [Umbrello verification run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52017724539) loaded the project and exported the following images.
+
+- [Class diagram](evidence/umbrello/class.png)
+- [Use case diagram](evidence/umbrello/use-case.png)
+- [Activity diagram](evidence/umbrello/activity.png)
+
+The XMI project was generated from the included PlantUML sources and checked using Umbrello's command-line exporter.
+
 ## Viva voce
 
 - A class diagram describes classes and relationships.
