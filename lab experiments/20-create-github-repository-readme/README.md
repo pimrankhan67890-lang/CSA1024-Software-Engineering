@@ -6,18 +6,24 @@
 
 ## Aim
 
-Create a GitHub repository, push a README, and verify the published project page.
+Create a GitHub repository, initialize it with a README, edit the README with the project description, and verify the published page.
 
-## Deliverables
+## Live repository
 
-[project-README.md](project-README.md) is the README content prepared for `192525062-personal-project`. The command sequence is included below.
+[192525062-personal-project](https://github.com/pimrankhan67890-lang/192525062-personal-project)
 
-```bash
-gh repo create 192525062-personal-project --public --source=. --remote=origin --push
-```
+The repository is public and includes a project README with the aim, project description, planned work and branch workflow. The initial repository and README were created in the authenticated GitHub browser. The README was then updated and committed to `main` through the connected GitHub tool.
 
-If the repository already exists, clone it, copy the file as `README.md`, then commit and push. The connected GitHub tool can edit repositories but does not expose repository creation; the browser must be signed in to create this separate repository.
+- Initial repository commit: [52eb025](https://github.com/pimrankhan67890-lang/192525062-personal-project/commit/52eb025)
+- README update commit: [1b31fe7](https://github.com/pimrankhan67890-lang/192525062-personal-project/commit/1b31fe7)
+
+## Procedure completed
+
+1. Created the public repository `192525062-personal-project` under the connected GitHub account.
+2. Initialized it with `README.md`.
+3. Added the project aim, description, planned work and repository workflow.
+4. Committed the update and opened the live repository page to verify the result.
 
 ## Result
 
-README content is complete. The separate repository creation and push are pending GitHub account access.
+The repository exists and its README is published on `main`. This workspace did not run a local `git clone` and `git push`; the README update was committed through GitHub.
