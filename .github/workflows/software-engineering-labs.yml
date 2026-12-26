@@ -21,10 +21,6 @@ on:
         description: Publish the selected image to Docker Hub
         type: boolean
         default: false
-      cloud_deploy:
-        description: Trigger the configured cloud deployment for Experiment 19
-        type: boolean
-        default: false
 permissions:
   contents: read
 jobs:
@@ -73,8 +69,3 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ steps.lab.outputs.image }}:${{ github.sha }}
             ${{ secrets.DOCKERHUB_USERNAME }}/${{ steps.lab.outputs.image }}:latest
-      - name: Trigger cloud deployment
-        if: inputs.experiment == '19' && inputs.cloud_deploy
-        env:
-          DEPLOY_HOOK: ${{ secrets.CLOUD_DEPLOY_HOOK }}
-        run: curl --fail --silent --show-error -X POST "$DEPLOY_HOOK"

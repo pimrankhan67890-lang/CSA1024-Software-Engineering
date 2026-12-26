@@ -1,0 +1,11 @@
+{
+  "name": "Experiment 19 tests",
+  "requires": "build-ready",
+  "blocks": "deployment-alias",
+  "targets": ["production"],
+  "source": {
+    "kind": "git-provider",
+    "provider": "github",
+    "externalCheckName": "Experiment 19 tests"
+  }
+}
