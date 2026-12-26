@@ -1,0 +1,7 @@
+Requirement,MoSCoW,Kano,Jira labels,Jira key
+Course Enrollment and Registration,Must Have,Basic,MoSCoW-Must; Kano-Basic,TM1925-20
+Video Lecture Streaming,Must Have,Performance,MoSCoW-Must; Kano-Performance,TM1925-18
+Interactive Quizzes and Assignments,Should Have,Performance,MoSCoW-Should; Kano-Performance,TM1925-19
+Progress Tracking Dashboard,Should Have,Performance,MoSCoW-Should; Kano-Performance,TM1925-13
+Peer-to-Peer Discussion Forums,Could Have,Excitement,MoSCoW-Could; Kano-Excitement,TM1925-22
+Certificate Generation,Could Have,Excitement,MoSCoW-Could; Kano-Excitement,TM1925-14

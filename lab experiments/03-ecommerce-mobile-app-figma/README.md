@@ -1,7 +1,8 @@
-# E-Commerce Mobile App Prototype using Figma for Stakeholder Feedback
+# Experiment 03: E-Commerce Mobile App Prototype using Figma for Stakeholder Feedback
 
 **Student:** P Imran Khan  
 **Register number:** 192525062
+**Manual section:** Experiment 3
 
 ## Figma prototype
 

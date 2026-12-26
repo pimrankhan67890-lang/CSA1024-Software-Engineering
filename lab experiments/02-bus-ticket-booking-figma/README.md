@@ -1,7 +1,8 @@
-# Prototype of a Bus Ticket Booking System using Figma
+# Experiment 02: Prototype of a Bus Ticket Booking System using Figma
 
 **Student:** P Imran Khan  
 **Register number:** 192525062
+**Manual section:** Experiment 2
 
 ## Figma prototype
 

@@ -1,0 +1,34 @@
+# Experiment 11: Linking Jira Issues with Confluence for Progress Tracking
+
+**Student:** P Imran Khan  
+**Register number:** 192525062  
+**Manual section:** Experiment 11  
+**Jira project:** [Task Management Board (TM1925)](https://pimrankhan67890.atlassian.net/jira/software/projects/TM1925/boards/3)
+
+## Aim
+
+Track five Library Management System work items in Jira and link a live status view from Confluence.
+
+## Jira work items
+
+| Jira issue | Work item | Status |
+| --- | --- | --- |
+| [TM1925-12](https://pimrankhan67890.atlassian.net/browse/TM1925-12) | Develop Book Search Functionality | Done |
+| [TM1925-8](https://pimrankhan67890.atlassian.net/browse/TM1925-8) | Create User Login Page | Done |
+| [TM1925-11](https://pimrankhan67890.atlassian.net/browse/TM1925-11) | Implement Book Borrowing Module | In Progress |
+| [TM1925-17](https://pimrankhan67890.atlassian.net/browse/TM1925-17) | Design Admin Dashboard | To Do |
+| [TM1925-9](https://pimrankhan67890.atlassian.net/browse/TM1925-9) | Test Library Management System | To Do |
+
+The sample progress is **2 of 5 Done (40%)**. Filter the board by the `lab-exp11` label. JQL for the issue list:
+
+```jql
+project = TM1925 AND labels = "lab-exp11" ORDER BY priority DESC, status ASC
+```
+
+## Confluence status
+
+The page draft and macro-ready JQL are included in [confluence-page-draft.md](confluence-page-draft.md). The connected Atlassian site currently exposes Jira but its Confluence search endpoint returns 404 (“site probably doesn't have Confluence”), so a live Confluence page and screenshot could not be created.
+
+## Result
+
+All five Jira tasks are live and show 40% completion. The Confluence page remains a prepared draft until Confluence is enabled on this site.

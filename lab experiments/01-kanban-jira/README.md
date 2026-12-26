@@ -2,9 +2,9 @@
 
 **Student:** P Imran Khan  
 **Register number:** 192525062  
+**Manual section:** Experiment 1
 **Project:** [Task Management Board](https://pimrankhan67890.atlassian.net/jira/software/projects/TM1925/boards/3)  
 **Project key:** TM1925  
-**Manual section:** Experiment 1
 
 ## Aim
 
