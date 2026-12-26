@@ -10,7 +10,7 @@ Clone the course repository and make a small local change.
 
 ## Procedure
 
-1. Clone `https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering.git`
+1. Clone the [personal project](https://github.com/pimrankhan67890-lang/192525062-personal-project.git).
 2. Inspect files and branch state
 3. Edit a README line and save it
 4. Use git diff and git status to inspect the change
@@ -21,7 +21,7 @@ The clone has one README edit and Git reports it as modified.
 
 ## Result
 
-Repository was inspected in the browser; shell network access is blocked and the local folder has no remote.
+The personal project was cloned locally and its README was edited. The actual status and diff are recorded in [git-session.txt](git-session.txt).
 
 ## Viva voce questions
 
