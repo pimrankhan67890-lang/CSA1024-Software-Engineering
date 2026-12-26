@@ -10,6 +10,10 @@
 
 The hosted page opens to the Home/Search flow. The `My trips` action opens a booking-reference lookup dialog. The separate Login screen specified in the manual was not present in the hosted project when checked.
 
+## Evidence
+
+[Home and Search screen](evidence/home-search.jpg) shows the hosted bus-search page. The hosted project did not expose the separate Login screen specified in the manual.
+
 ## Source code
 
 This folder contains the supplied Figma Make project source, configuration and static assets.
