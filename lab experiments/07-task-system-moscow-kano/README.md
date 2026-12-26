@@ -18,10 +18,10 @@ Classify task management requirements with both MoSCoW release priority and Kano
 | [TM1925-10](https://pimrankhan67890.atlassian.net/browse/TM1925-10) | Task Prioritization and Deadlines | Should Have | Performance |
 | [TM1925-21](https://pimrankhan67890.atlassian.net/browse/TM1925-21) | Progress Tracking and Reporting | Could Have | Excitement |
 
-Every Jira task has the `lab-exp12` label and its corresponding `MoSCoW-*` and `Kano-*` labels. Filter with:
+Every Jira task has the `lab-exp07` label and its corresponding `MoSCoW-*` and `Kano-*` labels. Filter with:
 
 ```jql
-project = TM1925 AND labels = "lab-exp12" ORDER BY priority DESC
+project = TM1925 AND labels = "lab-exp07" ORDER BY priority DESC
 ```
 
 ## Result
