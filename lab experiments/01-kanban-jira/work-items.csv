@@ -1,6 +1,8 @@
-Key,Summary,Status,Priority,Owner,Acceptance criteria
-KAN-1,Restaurant Listing,To Do,High,192525062,Show restaurants with name and rating
-KAN-2,Add Food to Cart,To Do,High,192525062,Add and remove menu items
-KAN-3,User Registration,In Progress,High,192525062,Validate required registration fields
-KAN-4,Payment Integration,Done,High,192525062,Return a payment confirmation state
-KAN-5,Design Login Page,Done,Medium,192525062,Provide accessible username and password fields
+Key,Summary,Status,Priority,Assignee,Jira URL
+TM1925-1,Restaurant Listing,To Do,Medium,Unassigned,https://pimrankhan67890.atlassian.net/browse/TM1925-1
+TM1925-2,Add Food to Cart,To Do,Medium,Unassigned,https://pimrankhan67890.atlassian.net/browse/TM1925-2
+TM1925-3,User Registration,In Progress,Medium,Unassigned,https://pimrankhan67890.atlassian.net/browse/TM1925-3
+TM1925-4,Payment Integration,Done,Medium,Unassigned,https://pimrankhan67890.atlassian.net/browse/TM1925-4
+TM1925-5,Design Login Page,Done,Medium,Unassigned,https://pimrankhan67890.atlassian.net/browse/TM1925-5
+TM1925-6,Collect Project Requirements,To Do,Medium,Unassigned,https://pimrankhan67890.atlassian.net/browse/TM1925-6
+TM1925-7,Design UI Mockups,To Do,Medium,Unassigned,https://pimrankhan67890.atlassian.net/browse/TM1925-7
