@@ -21,7 +21,7 @@ Nginx serves the course page on port 8080.
 
 ## Result
 
-Source and Dockerfile are ready; Docker is unavailable here, so the run is not claimed.
+The Nginx image built and served the static page in the [hosted verification run](hosted-verification.md).
 
 ## Viva voce questions
 
