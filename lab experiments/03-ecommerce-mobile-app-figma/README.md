@@ -12,6 +12,10 @@
 
 This folder contains the supplied Figma Make project source, configuration and static assets.
 
+## Demo evidence
+
+[Order confirmation screenshot](evidence/order-confirmation.jpg) records the hosted prototype's demo checkout. It displayed order **POP-4130018** dated 27 Dec 2026 for one sample item totaling ₹2,499. The prototype stated that no payment was taken. No estimated delivery date appeared on the confirmation screen.
+
 ## Run locally
 
 Install Node.js and pnpm, then run `pnpm install` followed by `pnpm dev`. Open the local URL printed by the development server.
