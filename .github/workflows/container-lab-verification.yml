@@ -41,11 +41,16 @@ jobs:
           HUB_USER: ${{ secrets.DOCKERHUB_USERNAME }}
         run: |
           set -euo pipefail
-          image="$HUB_USER/csa10-static:1.0"
+          image="$HUB_USER/static-web:1.0"
           docker build -t "$image" 'lab experiments/17-docker-hub-push-pull'
+          docker tag "$image" "$HUB_USER/static-web:latest"
           docker push "$image"
+          docker push "$HUB_USER/static-web:latest"
           docker image rm "$image"
+          docker image rm "$HUB_USER/static-web:latest"
           docker pull "$image"
+          docker pull "$HUB_USER/static-web:latest"
+          test "$(docker image inspect --format '{{.Id}}' "$image")" = "$(docker image inspect --format '{{.Id}}' "$HUB_USER/static-web:latest")"
           id=$(docker run -d -p '127.0.0.1::80' "$image")
           port=$(docker port "$id" 80/tcp | sed 's/.*://')
           curl --fail --retry 20 --retry-all-errors --retry-delay 1 "http://127.0.0.1:$port/"
@@ -71,6 +76,8 @@ jobs:
           forward=$!
           trap 'kill "$forward" || true' EXIT
           curl --fail --retry 20 --retry-all-errors --retry-delay 1 http://127.0.0.1:18080/health
+          curl --fail http://127.0.0.1:18080/
+          curl --fail http://127.0.0.1:18080/api/students
   kubernetes:
     runs-on: ubuntu-latest
     steps:

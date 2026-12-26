@@ -70,7 +70,9 @@ jobs:
         with:
           context: ./lab experiments/${{ steps.lab.outputs.folder }}
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{ steps.lab.outputs.image }}:${{ github.sha }}
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ steps.lab.outputs.image }}:${{ github.sha }}
+            ${{ secrets.DOCKERHUB_USERNAME }}/${{ steps.lab.outputs.image }}:latest
       - name: Trigger cloud deployment
         if: inputs.experiment == '19' && inputs.cloud_deploy
         env:

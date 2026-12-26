@@ -9,6 +9,10 @@ def home():
 def health():
     return jsonify(status="ok")
 
+@app.get("/api/students")
+def students():
+    return jsonify(students=[{"id": 1, "name": "Sample Student"}])
+
 @app.get("/add/<int:a>/<int:b>")
 def add(a, b):
     return jsonify(result=a + b)
