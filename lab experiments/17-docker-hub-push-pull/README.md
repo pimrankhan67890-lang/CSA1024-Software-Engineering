@@ -21,7 +21,7 @@ Docker Hub lists tag 1.0 and the pulled image serves the included site.
 
 ## Result
 
-Image source and commands are ready; Docker and Docker Hub credentials are unavailable.
+The image built and served the page in the [hosted verification run](hosted-verification.md). The Docker Hub push and pull remain pending registry credentials.
 
 ## Viva voce questions
 
