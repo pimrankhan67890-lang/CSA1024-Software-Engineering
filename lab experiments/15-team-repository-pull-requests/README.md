@@ -22,4 +22,4 @@ Prepare a team project repository standard for reviewed, incremental development
 
 ## Result
 
-The repository documentation and collaboration policy are ready. Teammate identities and a real review are not fabricated; add contributors after the team is assigned.
+The [course repository](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering) contains the project documentation and contribution policy. [Pull request 1](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/pull/1) demonstrates the `feature-login` branch and merge into `main`. GitHub recorded no formal reviews. Inviting teammates and obtaining their reviews remain pending team assignments.
