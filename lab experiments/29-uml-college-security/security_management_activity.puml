@@ -1,4 +1,5 @@
 @startuml
+!pragma layout smetana
 start
 :Administrator logs in;
 :Assign duty schedule and location;
