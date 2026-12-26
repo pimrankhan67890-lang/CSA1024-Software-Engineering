@@ -21,7 +21,7 @@ Input ccad returns aacd using the a/c swap; no-op is allowed if no swap helps.
 
 ## Result
 
-The Python reference returned aacd for ccad. The native flowchart is prepared for RAPTOR Avalonia. Its execution in RAPTOR remains unverified.
+The Python reference returned aacd for ccad. The native flowchart also passed headless sample execution using RAPTOR Avalonia's loader, parser and runtime.
 
 ## Viva voce questions
 
@@ -47,6 +47,6 @@ Open [lexicographic-swap.rap](lexicographic-swap.rap) in RAPTOR Avalonia and run
 
 The rendered [flowchart](flowchart.png) and its [PlantUML source](flowchart.puml) show the algorithm. The image is a diagram rendering, not a RAPTOR screenshot.
 
-The [native verification run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52005834637) loaded and parsed the chart using RAPTOR Avalonia's own file loader. The desktop interface was not used.
+The [native verification run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52006218669) loaded and executed the chart using RAPTOR Avalonia's parser and runtime through the [headless harness](../26-raptor-string-length/native-check/Program.cs). Inputs included ccad, abc, bba, z, dcba and an empty string. The desktop interface was not used.
 
 The flowchart enumerates position pairs, builds each global swap from the original string, and retains the smallest candidate. Repeated letters may cause duplicate candidates, which do not change the result.
