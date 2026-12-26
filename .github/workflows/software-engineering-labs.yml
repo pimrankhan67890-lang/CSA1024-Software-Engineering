@@ -1,0 +1,74 @@
+name: Software engineering labs
+on:
+  push:
+    paths:
+      - 'lab experiments/14-github-actions-docker-cd/**'
+      - 'lab experiments/19-flask-actions-cloud-deploy/**'
+      - '.github/workflows/software-engineering-labs.yml'
+  pull_request:
+    paths:
+      - 'lab experiments/14-github-actions-docker-cd/**'
+      - 'lab experiments/19-flask-actions-cloud-deploy/**'
+      - '.github/workflows/software-engineering-labs.yml'
+  workflow_dispatch:
+    inputs:
+      experiment:
+        description: Experiment to publish
+        type: choice
+        options: ['14', '19']
+        default: '14'
+      deploy:
+        description: Publish the selected image and deploy for Experiment 19
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        folder:
+          - 14-github-actions-docker-cd
+          - 19-flask-actions-cloud-deploy
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test and build
+        working-directory: lab experiments/${{ matrix.folder }}
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pytest -q
+          docker build -t csa10-lab-check .
+  publish:
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Choose build context
+        id: lab
+        env:
+          EXPERIMENT: ${{ inputs.experiment }}
+        run: |
+          case "$EXPERIMENT" in
+            14) echo 'folder=14-github-actions-docker-cd' >> "$GITHUB_OUTPUT"; echo 'image=csa10-actions' >> "$GITHUB_OUTPUT" ;;
+            19) echo 'folder=19-flask-actions-cloud-deploy' >> "$GITHUB_OUTPUT"; echo 'image=csa10-flask' >> "$GITHUB_OUTPUT" ;;
+            *) exit 1 ;;
+          esac
+      - uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        with:
+          context: ./lab experiments/${{ steps.lab.outputs.folder }}
+          push: true
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/${{ steps.lab.outputs.image }}:${{ github.sha }}
+      - name: Trigger cloud deployment
+        if: inputs.experiment == '19'
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUD_DEPLOY_HOOK }}
+        run: curl --fail --silent --show-error -X POST "$DEPLOY_HOOK"

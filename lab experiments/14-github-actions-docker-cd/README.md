@@ -40,3 +40,9 @@ Workflow and app are prepared; GitHub Actions and registry need authenticated ac
 **Q. Why tag by commit SHA?**  
 **A.** It ties an image to its exact source revision.
 
+
+## Local verification
+
+See [local-verification.md](local-verification.md) for the executed checks and their scope.
+
+GitHub runs workflows from the repository root. The active workflow is [Software engineering labs](../../.github/workflows/software-engineering-labs.yml). Run it manually with the experiment selected and publishing enabled after configuring the required secrets.
