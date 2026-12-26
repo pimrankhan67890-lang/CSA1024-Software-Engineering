@@ -1,19 +1,19 @@
 # Experiment 02: Prototype of a Bus Ticket Booking System using Figma
 
 **Student:** P Imran Khan  
-**Register number:** 192525062
+**Register number:** 192525062  
 **Manual section:** Experiment 2
 
 ## Figma prototype
 
-[https://moss-fast-96265552.figma.site/](https://moss-fast-96265552.figma.site/)
+[Coachway bus booking prototype](https://detail-from-79207656.figma.site/)
+
+The hosted page opens to the Home/Search flow. The `My trips` action opens a booking-reference lookup dialog. The separate Login screen specified in the manual was not present in the hosted project when checked.
 
 ## Source code
 
-This folder contains the supplied Figma Make project source, configuration, and static assets.
+This folder contains the supplied Figma Make project source, configuration and static assets.
 
 ## Run locally
 
-Install Node.js and pnpm, then run pnpm install followed by pnpm dev.
-
-Open the local URL printed by the development server. The Figma prototype link above is the hosted design.
+Install Node.js and pnpm, then run `pnpm install` followed by `pnpm dev`. Open the local URL printed by the development server.
