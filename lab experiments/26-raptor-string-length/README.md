@@ -45,3 +45,5 @@ The Python reference returned 19 for SoftwareEngineering. The native flowchart i
 Open [string-length.rap](string-length.rap) in RAPTOR Avalonia and run it. This XML format may not open in older Windows-only RAPTOR editions.
 
 The rendered [flowchart](flowchart.png) and its [PlantUML source](flowchart.puml) show the algorithm. The image is a diagram rendering, not a RAPTOR screenshot.
+
+The [native verification run](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/actions/runs/52005834637) loaded and parsed the chart using RAPTOR Avalonia's own file loader. The desktop interface was not used.
