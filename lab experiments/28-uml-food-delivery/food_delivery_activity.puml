@@ -1,4 +1,5 @@
 @startuml
+!pragma layout smetana
 start
 :Browse restaurants and menus;
 :Select food items and quantities;

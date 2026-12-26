@@ -1,42 +1,33 @@
 # Experiment 28: UML Class, Use Case and Activity Diagrams for an Online Food Delivery System
 
 **Student:** P Imran Khan  
-**Register number:** 192525062  
-**Manual section:** Experiment 28
+**Register number:** 192525062
 
 ## Aim
 
-Model food-delivery entities, actors and order workflow.
+Model the entities, actors and order workflow of an online food delivery system.
+
+## Diagrams
+
+- [Class diagram](food_delivery_class.png) shows customers, restaurants, menus, food items, orders, payments and delivery relationships.
+- [Use case diagram](food_delivery_use_case.png) shows the goals of customers, restaurants, delivery agents and administrators.
+- [Activity diagram](food_delivery_activity.png) follows an order through payment, restaurant acceptance and delivery, including failure and cancellation paths.
 
 ## Procedure
 
-1. Open the three PlantUML files in a renderer or recreate them in Umbrello
-2. Check class attributes, operations, cardinalities and relationships
-3. Verify actor responsibilities in the use-case model
-4. Trace payment success/failure and delivery completion in the activity diagram
-
-## Expected output
-
-The source covers class, use-case and activity models for ordering and delivery.
+1. Define the classes, attributes, operations and relationships in [the class source](food_delivery_class.puml).
+2. Identify actors and their interactions in [the use case source](food_delivery_use_case.puml).
+3. Model decisions and the order lifecycle in [the activity source](food_delivery_activity.puml).
+4. Render the sources with PlantUML and review the generated diagrams.
 
 ## Result
 
-Editable PlantUML is ready; export screenshots from the UML tool if submission requires them.
+All three diagrams were rendered with PlantUML. The editable sources and PNG exports are included.
 
-## Viva voce questions
+## Viva voce
 
-**Q. What does a class diagram show?**  
-**A.** Classes, attributes, operations and relationships.
-
-**Q. What is composition?**  
-**A.** A whole-part relation where the part depends on the owner.
-
-**Q. What is an actor?**  
-**A.** An external role interacting with the system.
-
-**Q. What does a decision node represent?**  
-**A.** A conditional workflow branch.
-
-**Q. Why show cardinality?**  
-**A.** It states how many related objects participate.
-
+- A class diagram describes classes and relationships.
+- Composition represents a whole and its dependent parts.
+- An actor is an external role interacting with the system.
+- A decision node selects a path according to a condition.
+- Cardinality indicates how many objects participate in a relationship.
