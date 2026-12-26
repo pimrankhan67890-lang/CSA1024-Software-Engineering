@@ -21,7 +21,7 @@ Input ccad returns aacd using the a/c swap; no-op is allowed if no swap helps.
 
 ## Result
 
-Python reference is included; RAPTOR is unavailable for native flowchart execution.
+The Python reference returned aacd for ccad. The native flowchart is prepared for RAPTOR Avalonia. Its execution in RAPTOR remains unverified.
 
 ## Viva voce questions
 
@@ -40,3 +40,11 @@ Python reference is included; RAPTOR is unavailable for native flowchart executi
 **Q. What is pair-search cost?**  
 **A.** At most 325 pairs for 26 letters, each scanning the input.
 
+
+## Native flowchart
+
+Open [lexicographic-swap.rap](lexicographic-swap.rap) in RAPTOR Avalonia and run it. This XML format may not open in older Windows-only RAPTOR editions.
+
+The rendered [flowchart](flowchart.png) and its [PlantUML source](flowchart.puml) show the algorithm. The image is a diagram rendering, not a RAPTOR screenshot.
+
+The flowchart enumerates position pairs, builds each global swap from the original string, and retains the smallest candidate. Repeated letters may cause duplicate candidates, which do not change the result.

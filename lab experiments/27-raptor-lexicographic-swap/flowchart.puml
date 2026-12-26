@@ -1,0 +1,33 @@
+@startuml
+start
+:Input str;
+:n := Length_Of(str);
+:best := str;
+:i := 1;
+while (i < n?) is (yes)
+  :j := i + 1;
+  while (j <= n?) is (yes)
+    :candidate := empty string;
+    :k := 1;
+    while (k <= n?) is (yes)
+      if (str[k] = str[j]?) then (yes)
+        :Append str[i] to candidate;
+      else (no)
+        if (str[k] = str[i]?) then (yes)
+          :Append str[j] to candidate;
+        else (no)
+          :Append str[k] to candidate;
+        endif
+      endif
+      :k := k + 1;
+    endwhile (no)
+    if (candidate < best?) then (yes)
+      :best := candidate;
+    endif
+    :j := j + 1;
+  endwhile (no)
+  :i := i + 1;
+endwhile (no)
+:Display best;
+stop
+@enduml
