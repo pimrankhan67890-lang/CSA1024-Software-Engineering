@@ -10,15 +10,24 @@ Implement a small login function on a feature branch and submit it for review be
 
 ## Deliverable
 
-[`login.py`](login.py) provides a credential-checking function without storing a password in the repository. The branch and pull request are recorded in the final experiment report after the review flow is run.
+[`login.py`](login.py) validates supplied demo credentials and returns clear success or failure messages. It keeps credentials outside the source as input data; the example uses only a demo-only value.
+
+## GitHub workflow
+
+- Feature branch: `feature-login`
+- Pull request: [#1 — Experiment 24: Add login result handling](https://github.com/pimrankhan67890-lang/CSA1024-Software-Engineering/pull/1)
+- Base branch: `main`
+- Status: merged on 2026-12-26
+
+The change was reviewed for the login result handling and absence of real credentials, then merged into `main`.
 
 ## Procedure
 
-1. Create branch `experiment-29-feature-login`.
-2. Add or update `login.py` and commit the focused feature.
-3. Push the branch and open a pull request into `main`.
-4. Review the change and merge after checks succeed.
+1. Created branch `feature-login`.
+2. Added login success and failure handling in `login.py`.
+3. Pushed the feature branch and opened a pull request into `main`.
+4. Reviewed the change and merged the pull request.
 
 ## Result
 
-The login source and branch procedure are prepared. The live pull request is pending a branch and review workflow in GitHub.
+The `feature-login` branch and pull request workflow completed. The merged source is available in the main branch.
