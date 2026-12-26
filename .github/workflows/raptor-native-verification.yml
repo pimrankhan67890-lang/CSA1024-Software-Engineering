@@ -1,0 +1,28 @@
+name: Verify native RAPTOR flowcharts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: carlislemc/RAPTOR_Avalonia_MVVM
+          ref: 88dc8fd4bf45bf8feff03aa957a97d72a28d3451
+          path: .raptor-upstream
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: Load and parse both charts with RAPTOR
+        run: |
+          dotnet run --project 'lab experiments/26-raptor-string-length/native-check/NativeCheck.csproj' \
+            -p:RaptorProject="$GITHUB_WORKSPACE/.raptor-upstream/RAPTOR_Avalonia_MVVM.csproj" -- \
+            'lab experiments/26-raptor-string-length/string-length.rap' \
+            'lab experiments/27-raptor-lexicographic-swap/lexicographic-swap.rap'
