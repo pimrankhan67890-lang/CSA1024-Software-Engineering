@@ -21,7 +21,7 @@ The web app lists tasks and supports adding and completing one.
 
 ## Result
 
-App and container files are prepared; Docker is unavailable here.
+The Flask application passed its local checks and its container served the page in the [hosted verification run](hosted-verification.md).
 
 ## Viva voce questions
 
