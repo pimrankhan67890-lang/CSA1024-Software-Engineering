@@ -1,2 +1,0 @@
-Enter a String: SoftwareEngineering
-Total Number of Characters = 19
